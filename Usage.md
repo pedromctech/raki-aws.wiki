@@ -10,22 +10,24 @@ In order to initialize a new project, it's necessary to perform following steps:
 6. Clean local backend file
 7. Add secrets to GitHub Actions
 
-### 1. Fork or clone project
+### 1. Prepare repository
 
 ```bash
+# Fork or clone project
 git clone git@github.com:pedrodotmc/raki-aws
-mv raki-aws yesten
-cd yesten
+mv raki-aws <your-repo-name>
+cd <your-repo-name>
+
+# Rename Pulumi project with your repo name
+sed -i 's|raki|<your-repo-name>|g' Pulumi.yaml
+sed -i 's|raki|<your-repo-name>|g' package.json
 ```
 
-### 2. Update organization name in Pulumi stacks
+### 2. Update your stacks
 
 ```bash
-cd aws
-sed -i 's|raki|yesten|g' Pulumi.yaml
-sed -i 's|raki|yesten|g' Pulumi.production.yaml
-sed -i 's|raki|yesten|g' Pulumi.development.yaml
-sed -i 's|raki|yesten|g' package.json
+code Pulumi.production.yaml || nano Pulumi.production.yaml || vi Pulumi.production.yaml
+code Pulumi.development.yaml || nano Pulumi.development.yaml || vi Pulumi.development.yaml
 ```
 
 ### 3. Generate bootstrap resources
