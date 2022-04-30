@@ -1,18 +1,48 @@
+
+## Create folder
+
 ```bash
-# Local backend
-pulumi login --local
+mkdir aws && cd ./aws
+```
 
-# Generate project
+## Set Pulumi backend
+
+```bash
+export PULUMI_BACKEND_URL="file://./"
+```
+
+## Generate project
+
+```bash
 pulumi new aws-typescript \
-    --name raki-aws \
-    --description "AWS Infrastructure for RAKI Organization" \
-    --generate-only
+  --name raki \
+  --description "AWS Infrastructure for raki organization" \
+  --generate-only \
+  --force
+```
 
-# Generate production stack
-pulumi stack init production \
-    --secrets-provider "awskms://production-pulumi-secret-provider?region=us-east-1"
+## Generate production stack
 
-# Generate development stack
-pulumi stack init development \
-    --secrets-provider "awskms://development-pulumi-secret-provider?region=us-east-1"
+```bash
+pulumi stack init production
+```
+
+## Add configuration
+
+```bash
+cat <<EOF >>Pulumi.production.yaml
+config:
+  aws:defaultTags:
+    tags:
+      Environment: production
+      Org: raki
+  aws:region: us-east-1
+  raki:organizationName: raki
+EOF
+```
+
+## Install dependencies
+
+```bash
+yarn install
 ```
